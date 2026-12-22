@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520">
+  <defs>
+    <linearGradient id="spaceBg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#07152B"/>
+      <stop offset="55%" stop-color="#0E2A52"/>
+      <stop offset="100%" stop-color="#173E6E"/>
+    </linearGradient>
+    <radialGradient id="planetGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5B841" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#E07A2F" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#B84A1E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="520" rx="16" fill="url(#spaceBg)"/>
+  <circle cx="54" cy="68" r="2" fill="#FFF" opacity="0.8"/>
+  <circle cx="110" cy="44" r="1.5" fill="#FDE68A" opacity="0.9"/>
+  <circle cx="290" cy="62" r="2.2" fill="#FFF" opacity="0.85"/>
+  <circle cx="318" cy="130" r="1.5" fill="#93C5FD" opacity="0.8"/>
+  <circle cx="44" cy="195" r="1.8" fill="#FFF" opacity="0.7"/>
+  <circle cx="268" cy="210" r="2" fill="#FDE68A" opacity="0.85"/>
+  <circle cx="72" cy="390" r="1.6" fill="#FFF" opacity="0.7"/>
+  <circle cx="306" cy="420" r="2" fill="#93C5FD" opacity="0.8"/>
+  <ellipse cx="184" cy="260" rx="115" ry="26" fill="none" stroke="#F5B841" stroke-width="5" opacity="0.55" transform="rotate(-18 184 260)"/>
+  <circle cx="184" cy="260" r="64" fill="url(#planetGlow)"/>
+  <circle cx="184" cy="260" r="56" fill="#E88B38"/>
+  <path d="M135 245 Q184 230 236 250" fill="none" stroke="#FBD38D" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+  <path d="M138 275 Q184 290 232 272" fill="none" stroke="#C05621" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+  <ellipse cx="184" cy="260" rx="115" ry="26" fill="none" stroke="#FDE68A" stroke-width="4" stroke-dasharray="180 180" transform="rotate(-18 184 260)"/>
+  <!-- Rocket -->
+  <g transform="translate(245 148) rotate(32)">
+    <path d="M0 -28 C12 -14 14 8 10 22 L-10 22 C-14 8 -12 -14 0 -28 Z" fill="#F8FAFC"/>
+    <circle cx="0" cy="-4" r="6" fill="#38BDF8" stroke="#0F172A" stroke-width="2"/>
+    <path d="M-10 10 L-20 24 L-9 22 Z" fill="#F26430"/>
+    <path d="M10 10 L20 24 L9 22 Z" fill="#F26430"/>
+    <path d="M-5 22 L0 36 L5 22 Z" fill="#FBBF24"/>
+  </g>
+  <rect x="28" y="34" width="128" height="28" rx="14" fill="#38BDF8" fill-opacity="0.2" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <text x="92" y="53" text-anchor="middle" fill="#BAE6FD" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">TİMAŞ ÇOCUK</text>
+  <text x="180" y="114" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="34" font-weight="800">KÂŞİF BİLGİN</text>
+  <text x="180" y="152" text-anchor="middle" fill="#F5B841" font-family="sans-serif" font-size="28" font-weight="800" letter-spacing="3">UZAY</text>
+  <rect x="44" y="424" width="272" height="58" rx="12" fill="#07152B" fill-opacity="0.72" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="180" y="450" text-anchor="middle" fill="#E2E8F0" font-family="sans-serif" font-size="15" font-weight="700">Şebnem Güler Karacan</text>
+  <text x="180" y="470" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="12">Bilim &amp; Keşif Serisi · 7+ Yaş</text>
+</svg>
