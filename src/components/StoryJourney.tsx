@@ -64,6 +64,7 @@ export function StoryJourney({
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeRail, setActiveRail] = useState<string>('yolculuk');
   const [scrollPct, setScrollPct] = useState(0);
+  const [railVisible, setRailVisible] = useState(true);
 
   const bookMap = new Map(books.map((b) => [b.id, b]));
   const heroBooks = ['kucuk-prens', 'kral-sakir-1', 'vahsi-robot']
@@ -82,6 +83,7 @@ export function StoryJourney({
       if (total <= 0) return;
       const pct = Math.max(0, Math.min(100, (-rect.top / total) * 100));
       setScrollPct(pct);
+      setRailVisible(rect.bottom > window.innerHeight * 0.45);
     };
     window.addEventListener('scroll', handleScrollProgress, { passive: true });
     handleScrollProgress();
@@ -229,7 +231,7 @@ export function StoryJourney({
       </div>
 
       {/* Right-Side Sticky Chapter Rail (inspired by Tekin coffee-bean journey) */}
-      <aside className="chapter-rail" aria-label="Bölüm rehberi">
+      <aside className={`chapter-rail ${railVisible ? '' : 'is-hidden'}`} aria-label="Bölüm rehberi">
         <a
           href="#yolculuk"
           className={`chapter-rail__item ${activeRail === 'yolculuk' ? 'is-active' : ''}`}
@@ -309,7 +311,7 @@ export function StoryJourney({
             </div>
 
             <div className="hero-world-chips">
-              {CATEGORY_LIST.slice(0, 4).map((cat) => {
+              {CATEGORY_LIST.map((cat) => {
                 const count = books.filter((b) => b.category === cat.id).length;
                 return (
                   <button
