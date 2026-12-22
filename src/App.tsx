@@ -5,10 +5,18 @@ import { CatalogSection } from './components/CatalogSection';
 import { Header } from './components/Header';
 import { RandomBookModal } from './components/RandomBookModal';
 import { ReadingJournalSection } from './components/ReadingJournalSection';
+import { StoryJourney } from './components/StoryJourney';
 import { computeBadges, computeReadingStats } from './data/badges';
 import { BOOKS } from './data/books';
 import { createReadingLogStore } from './storage';
-import type { Book, BookCategory, ReadingLogEntry, ReadingLogSnapshot, ReadingStatus, ThemeMode } from './types';
+import type {
+  Book,
+  BookCategory,
+  ReadingLogEntry,
+  ReadingLogSnapshot,
+  ReadingStatus,
+  ThemeMode,
+} from './types';
 
 const THEME_STORAGE_KEY = 'selim-kitap:theme';
 const store = createReadingLogStore();
@@ -16,7 +24,7 @@ const store = createReadingLogStore();
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    return saved === 'hareketli' || saved === 'klasik' ? saved : 'klasik';
+    return saved === 'hareketli' || saved === 'klasik' ? saved : 'hareketli';
   });
   const [entries, setEntries] = useState<Record<string, ReadingLogEntry>>({});
   const [customBooks, setCustomBooks] = useState<Book[]>([]);
@@ -65,9 +73,7 @@ export default function App() {
       startDate: existing?.startDate || (status !== 'want' ? today : undefined),
       finishDate: status === 'finished' ? existing?.finishDate || today : existing?.finishDate,
       pagesRead:
-        status === 'finished'
-          ? existing?.pagesRead || book.pageCount
-          : existing?.pagesRead,
+        status === 'finished' ? existing?.pagesRead || book.pageCount : existing?.pagesRead,
       updatedAt: new Date().toISOString(),
     };
     await handleSaveEntry(nextEntry);
@@ -96,6 +102,12 @@ export default function App() {
       delete next[bookId];
       return next;
     });
+  };
+
+  const handleJumpToCategory = (cat: BookCategory) => {
+    setActiveCategory(cat);
+    const el = document.getElementById('oneriler');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleExportBackup = async () => {
@@ -129,6 +141,16 @@ export default function App() {
       />
 
       <main>
+        {theme === 'hareketli' && (
+          <StoryJourney
+            books={allBooks}
+            entries={entries}
+            onSelectBook={setSelectedBook}
+            onJumpToCategory={handleJumpToCategory}
+            onOpenRandom={() => setShowRandom(true)}
+          />
+        )}
+
         <CatalogSection
           books={allBooks}
           entries={entries}
@@ -157,8 +179,8 @@ export default function App() {
             <strong>Selim Kitap</strong> · Ertuğrul &amp; Selim Aile Okuma Kütüphanesi
           </div>
           <div className="site-footer__note">
-            Notlar bu cihazda güvenle saklanır ({store.driverName}). İstediğiniz zaman JSON yedeği indirip
-            diğer cihaza aktarabilirsiniz.
+            Notlar bu cihazda güvenle saklanır ({store.driverName}). İstediğiniz zaman JSON yedeği
+            indirip başka cihaza aktarabilirsiniz.
           </div>
         </div>
       </footer>

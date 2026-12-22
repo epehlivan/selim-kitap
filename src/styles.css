@@ -1309,3 +1309,754 @@ textarea {
     font-size: 0.72rem;
   }
 }
+
+
+/* ==========================================================================
+   HAREKETLİ TEMA (Midnight Forest & Illustrated Book Worlds)
+   NO Inter, NO purple gradients, NO generic cream/beige SaaS look.
+   ========================================================================== */
+
+.theme-hareketli {
+  --bg-page: #071916;
+  --bg-surface: #0d2521;
+  --bg-surface-alt: #13332d;
+  --text-primary: #f5faf8;
+  --text-secondary: #b5ccc6;
+  --text-muted: #82a39b;
+  --border-subtle: rgba(181, 204, 198, 0.16);
+  --brand-primary: #f5b841;
+  --brand-primary-hover: #ffc75a;
+  --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.36);
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.theme-hareketli .site-header {
+  background: rgba(6, 22, 19, 0.86);
+  border-bottom-color: rgba(245, 184, 65, 0.14);
+}
+
+.theme-hareketli .brand__icon {
+  background: rgba(245, 184, 65, 0.16);
+  border: 1px solid rgba(245, 184, 65, 0.45);
+  color: #f5b841;
+}
+
+.theme-hareketli .brand__text span {
+  color: #f5b841;
+}
+
+.theme-hareketli .site-nav__pill {
+  background: #f5b841;
+  color: #161205;
+}
+
+.theme-hareketli .btn-surprise,
+.theme-hareketli .btn-primary-outline,
+.theme-hareketli .btn-save,
+.theme-hareketli .card-detail-btn {
+  background: #f5b841;
+  color: #161205;
+  border-color: #f5b841;
+}
+
+.theme-hareketli .btn-surprise:hover,
+.theme-hareketli .btn-primary-outline:hover,
+.theme-hareketli .btn-save:hover,
+.theme-hareketli .card-detail-btn:hover {
+  background: #ffc95e;
+}
+
+.theme-hareketli .theme-toggle {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.theme-hareketli .theme-toggle__btn.is-active {
+  background: #ffffff;
+  color: #071916;
+}
+
+.theme-hareketli .filter-pill.is-active {
+  background: #f5b841;
+  color: #161205;
+  border-color: #f5b841;
+}
+
+.theme-hareketli .book-card__why,
+.theme-hareketli .detail-why {
+  background: rgba(245, 184, 65, 0.09);
+  color: #e8f3ef;
+}
+
+.theme-hareketli .stat-card__icon {
+  background: rgba(245, 184, 65, 0.14);
+  color: #f5b841;
+}
+
+.theme-hareketli .badge-card.is-unlocked {
+  border-color: rgba(52, 211, 153, 0.6);
+  background: linear-gradient(145deg, #10322b, #0c241f);
+}
+
+.theme-hareketli .badge-card__title-row span {
+  color: #34d399;
+}
+
+.theme-hareketli .badge-card__bar span {
+  background: #34d399;
+}
+
+.theme-hareketli .status-segmented button.is-active {
+  background: #f5b841;
+  color: #161205;
+  border-color: #f5b841;
+}
+
+.theme-hareketli .emoji-rating__btn.is-active {
+  background: rgba(245, 184, 65, 0.22);
+  border-color: #f5b841;
+  color: #fef3c7;
+}
+
+/* Progress Ribbon */
+.journey-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  background: transparent;
+  pointer-events: none;
+}
+
+.journey-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f5b841, #f26430, #38bdf8, #34d399);
+}
+
+/* Right-Side Chapter Rail */
+.chapter-rail {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.7rem 0.65rem;
+  border-radius: 14px;
+  background: rgba(6, 20, 17, 0.58);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chapter-rail__item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: rgba(245, 250, 248, 0.62);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.chapter-rail__item i {
+  display: block;
+  width: 12px;
+  height: 2px;
+  background: rgba(245, 250, 248, 0.35);
+  transition: width 0.25s, background 0.25s;
+}
+
+.chapter-rail__item.is-active,
+.chapter-rail__item:hover {
+  color: #ffffff;
+}
+
+.chapter-rail__item.is-active i {
+  width: 24px;
+  background: #f5b841;
+}
+
+/* HERO */
+.journey-hero {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  padding: 3.5rem 0 4.5rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 20%, rgba(245, 184, 65, 0.16), transparent 44%),
+    linear-gradient(165deg, #061815 0%, #0b2a24 55%, #071b18 100%);
+}
+
+.journey-hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-moon {
+  position: absolute;
+  top: 8%;
+  right: 16%;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a 0%, #f5b841 45%, transparent 72%);
+  opacity: 0.35;
+  filter: blur(2px);
+}
+
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(253, 230, 138, 0.55) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+  background-size: 90px 90px, 55px 55px;
+  background-position: 0 0, 28px 34px;
+  opacity: 0.45;
+}
+
+.hero-hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 210px;
+}
+
+.journey-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f5b841;
+}
+
+.hero-eyebrow__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f5b841;
+  box-shadow: 0 0 12px #f5b841;
+}
+
+.hero-title {
+  margin: 0;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.hero-title em {
+  display: block;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  color: #f5b841;
+  margin-bottom: 0.25rem;
+}
+
+.hero-title span {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 6.2vw, 5.1rem);
+  color: #ffffff;
+}
+
+.hero-lead {
+  margin: 1.25rem 0 1.5rem;
+  max-width: 540px;
+  font-size: 1.06rem;
+  color: #c5dad4;
+}
+
+.hero-stats-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-stats-pills span {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  color: #d9ebe6;
+}
+
+.hero-stats-pills strong {
+  color: #f5b841;
+  margin-right: 0.25rem;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.65rem;
+}
+
+.btn-hero-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  background: #f5b841;
+  color: #161205;
+  padding: 0.82rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  box-shadow: 0 10px 28px rgba(245, 184, 65, 0.28);
+  transition: transform 0.18s;
+}
+
+.btn-hero-gold:hover {
+  transform: translateY(-2px);
+}
+
+.btn-hero-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.82rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.hero-world-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.world-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(8, 28, 24, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6f2ef;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.world-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.world-chip strong {
+  color: #f5b841;
+}
+
+/* Hero 3D Stage */
+.journey-hero__stage {
+  position: relative;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+}
+
+.hero-fan {
+  position: relative;
+  width: 380px;
+  height: 310px;
+  z-index: 3;
+}
+
+.hero-fan-card {
+  position: absolute;
+  width: 168px;
+  aspect-ratio: 2 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  padding: 0;
+  background: #0d2521;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48);
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+
+.hero-fan-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-fan-card__tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #f5b841;
+  color: #161205;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.16rem 0.45rem;
+  border-radius: 8px;
+}
+
+.hero-fan-card--0 {
+  left: 10px;
+  top: 24px;
+  transform: rotate(-9deg);
+  z-index: 1;
+}
+
+.hero-fan-card--1 {
+  left: 106px;
+  top: 0;
+  transform: rotate(2deg);
+  z-index: 3;
+}
+
+.hero-fan-card--2 {
+  right: 10px;
+  top: 32px;
+  transform: rotate(9deg);
+  z-index: 2;
+}
+
+/* 3D Opening Book Pedestal */
+.hero-book {
+  position: relative;
+  width: 300px;
+  height: 118px;
+  margin-top: -18px;
+  transform: rotateX(48deg);
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+.hero-book__pages {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eef4f2;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.55);
+  border: 2px solid #cbd9d4;
+}
+
+.hero-book__page-left {
+  padding: 0.85rem;
+  border-right: 1px solid #cbd9d4;
+  color: #0b3d2e;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-book__page-left span {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.hero-book__page-left strong {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.86rem;
+}
+
+.hero-book__page-right {
+  padding: 0.9rem;
+  display: flex;
+  align-items: center;
+}
+
+.hero-book__lines {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hero-book__lines i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: #c5d6d0;
+}
+
+.hero-book__lines i:nth-child(4) {
+  width: 65%;
+}
+
+.hero-book__cover-front {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(135deg, #0b4635, #14634c);
+  border: 2px solid #f5b841;
+  border-radius: 0 10px 10px 0;
+  color: #fde68a;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: visible;
+}
+
+.hero-book__cover-front span {
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.hero-book__cover-front strong {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  line-height: 1.15;
+}
+
+/* SCROLL CHAPTERS */
+.journey-chapter {
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chapter--macera {
+  background: radial-gradient(circle at 80% 30%, rgba(242, 100, 48, 0.2), transparent 46%),
+    linear-gradient(145deg, #0b2239 0%, #12375a 100%);
+}
+
+.chapter--bilim {
+  background: radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.22), transparent 48%),
+    linear-gradient(145deg, #071426 0%, #102a4e 100%);
+}
+
+.chapter--mizah {
+  background: radial-gradient(circle at 80% 30%, rgba(245, 184, 65, 0.2), transparent 48%),
+    linear-gradient(145deg, #3b170e 0%, #6b2d1a 100%);
+}
+
+.chapter--doga {
+  background: radial-gradient(circle at 75% 25%, rgba(52, 211, 153, 0.2), transparent 48%),
+    linear-gradient(145deg, #08261d 0%, #134635 100%);
+}
+
+.journey-chapter__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.chapter-eyebrow {
+  margin: 0 0 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.chapter-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.chapter-subtitle {
+  margin: 1rem 0 1.4rem;
+  max-width: 520px;
+  font-size: 1.02rem;
+  color: rgba(245, 250, 248, 0.84);
+}
+
+.chapter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.6rem;
+}
+
+.chapter-book-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.chapter-book-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-chapter-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  color: #071916;
+  border: none;
+  padding: 0.78rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.18s;
+}
+
+.btn-chapter-cta:hover {
+  transform: translateX(3px);
+}
+
+.journey-chapter__deck {
+  position: relative;
+  height: 410px;
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.chapter-card {
+  position: absolute;
+  width: 185px;
+  aspect-ratio: 2 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  padding: 0;
+  background: #0d2521;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.chapter-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chapter-card__pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #f5b841;
+  color: #161205;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.16rem 0.45rem;
+  border-radius: 8px;
+}
+
+.chapter-card--0 {
+  left: 14px;
+  top: 44px;
+  z-index: 1;
+}
+
+.chapter-card--1 {
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+}
+
+.chapter-card--2 {
+  left: 118px;
+  top: 108px;
+  z-index: 3;
+}
+
+/* Responsive adjustments for Hareketli Tema */
+@media (max-width: 1100px) {
+  .chapter-rail {
+    display: none;
+  }
+  .journey-hero__grid,
+  .journey-chapter__grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+  .journey-hero {
+    min-height: auto;
+    padding: 2.75rem 0 3.5rem;
+  }
+  .journey-chapter {
+    min-height: auto;
+    padding: 3.5rem 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-fan {
+    width: 300px;
+    height: 255px;
+  }
+  .hero-fan-card {
+    width: 130px;
+  }
+  .hero-fan-card--1 {
+    left: 85px;
+  }
+  .hero-book {
+    width: 240px;
+    height: 96px;
+  }
+  .journey-chapter__deck {
+    height: 330px;
+    max-width: 320px;
+  }
+  .chapter-card {
+    width: 140px;
+  }
+  .chapter-card--2 {
+    left: 88px;
+    top: 86px;
+  }
+}
+
