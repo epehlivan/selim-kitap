@@ -2,16 +2,18 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowRight, Dices } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { CATEGORY_LIST } from '../data/books';
-import type { Book, BookCategory, ReadingLogEntry } from '../types';
+import { AGE_GROUPS, CATEGORY_LIST } from '../data/books';
+import type { AgeGroup, Book, BookCategory, ReadingLogEntry } from '../types';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface StoryJourneyProps {
   books: Book[];
   entries: Record<string, ReadingLogEntry>;
+  readerName: string;
   onSelectBook: (book: Book) => void;
   onJumpToCategory: (cat: BookCategory) => void;
+  onJumpToAgeGroup: (age: AgeGroup) => void;
   onOpenRandom: () => void;
 }
 
@@ -27,7 +29,7 @@ const CHAPTER_CONFIG: {
     id: 'bolum-macera',
     railLabel: 'Macera',
     category: 'macera',
-    featuredIds: ['charlie-cikolata', 'matilda', 'afacan-besler-define'],
+    featuredIds: ['charlie-cikolata', 'harry-potter-1', 'matilda'],
     themeClass: 'chapter--macera',
   },
   {
@@ -41,7 +43,7 @@ const CHAPTER_CONFIG: {
     id: 'bolum-mizah',
     railLabel: 'Mizah',
     category: 'mizah',
-    featuredIds: ['kral-sakir-1', 'abartma-tozu', 'pippi-uzuncorap'],
+    featuredIds: ['kral-sakir-1', 'kopek-adam-1', 'dedemin-bakkali'],
     themeClass: 'chapter--mizah',
   },
   {
@@ -49,7 +51,7 @@ const CHAPTER_CONFIG: {
     railLabel: 'Doğa & Klasik',
     category: 'doga',
     extraCategory: 'klasik',
-    featuredIds: ['kucuk-prens', 'martiya-ucmayi-ogreten-kedi', 'yaman-tilki'],
+    featuredIds: ['kucuk-prens', 'ac-tirtil', 'firtina-balinasi'],
     themeClass: 'chapter--doga',
   },
 ];
@@ -57,8 +59,10 @@ const CHAPTER_CONFIG: {
 export function StoryJourney({
   books,
   entries,
+  readerName,
   onSelectBook,
   onJumpToCategory,
+  onJumpToAgeGroup,
   onOpenRandom,
 }: StoryJourneyProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -93,7 +97,6 @@ export function StoryJourney({
     }
 
     const ctx = gsap.context(() => {
-      // Hero book opening & floating covers scrub
       gsap.to('.hero-book__cover-front', {
         rotateY: -128,
         ease: 'none',
@@ -143,7 +146,6 @@ export function StoryJourney({
         },
       });
 
-      // Rail active section tracking
       const sections = ['yolculuk', ...CHAPTER_CONFIG.map((c) => c.id)];
       sections.forEach((secId) => {
         ScrollTrigger.create({
@@ -155,7 +157,6 @@ export function StoryJourney({
         });
       });
 
-      // Per-chapter scrubbed parallax fan & text entrance
       gsap.utils.toArray<HTMLElement>('.journey-chapter').forEach((chapter) => {
         const cards = chapter.querySelectorAll('.chapter-card');
         if (cards[0]) {
@@ -221,16 +222,14 @@ export function StoryJourney({
     };
   }, []);
 
-  const finishedTotal = Object.values(entries).filter((e) => e.status === 'finished').length;
+  const finishedTotal = Object.values(entries).filter((e) => e.status === 'read').length;
 
   return (
     <div ref={containerRef} className="story-journey">
-      {/* Top Scroll Progress Bar */}
       <div className="journey-progress" aria-hidden="true">
         <span style={{ width: `${scrollPct}%` }} />
       </div>
 
-      {/* Right-Side Sticky Chapter Rail (inspired by Tekin coffee-bean journey) */}
       <aside className={`chapter-rail ${railVisible ? '' : 'is-hidden'}`} aria-label="Bölüm rehberi">
         <a
           href="#yolculuk"
@@ -255,7 +254,6 @@ export function StoryJourney({
         </a>
       </aside>
 
-      {/* HERO SECTION */}
       <section id="yolculuk" className="journey-hero">
         <div className="journey-hero__bg" aria-hidden="true">
           <div className="hero-moon" />
@@ -276,15 +274,15 @@ export function StoryJourney({
           <div className="journey-hero__copy">
             <p className="hero-eyebrow">
               <span className="hero-eyebrow__dot" />
-              SELİM İÇİN ÖZENLE SEÇİLMİŞ OKUMA DÜNYASI
+              ÇOCUKLAR VE AİLELER İÇİN GÖRSEL OKUMA GÜNLÜĞÜ
             </p>
             <h1 className="hero-title">
-              <em>Selim’in</em>
-              <span>Kitap Dünyası</span>
+              <em>{readerName ? `${readerName} için` : 'Her Sayfa Bir Macera'}</em>
+              <span>Okuma Kutusu</span>
             </h1>
             <p className="hero-lead">
-              Kaydırdıkça kapağı açılan bir hikâye yolculuğu: macera, uzay, mizah ve zamansız
-              klasikler. Okuduklarımızı not düşelim, rozetleri toplayalım.
+              5–12 yaş arası seçkin Türkçe çocuk kitaplarını keşfedin, okuduklarınızı not düşüp
+              rozetler kazanın ve bulut hesabınızla tüm cihazlarda eşitleyin.
             </p>
 
             <div className="hero-stats-pills">
@@ -292,7 +290,7 @@ export function StoryJourney({
                 <strong>{books.length}</strong> Seçkin Kitap
               </span>
               <span>
-                <strong>7–10</strong> Yaş Odaklı
+                <strong>5–12</strong> Yaş Kataloğu
               </span>
               <span>
                 <strong>{finishedTotal}</strong> Bitirilen Kitap
@@ -311,17 +309,17 @@ export function StoryJourney({
             </div>
 
             <div className="hero-world-chips">
-              {CATEGORY_LIST.map((cat) => {
-                const count = books.filter((b) => b.category === cat.id).length;
+              {AGE_GROUPS.map((ag) => {
+                const count = books.filter((b) => b.ageGroup === ag.id).length;
                 return (
                   <button
-                    key={cat.id}
+                    key={ag.id}
                     type="button"
                     className="world-chip"
-                    onClick={() => onJumpToCategory(cat.id)}
+                    onClick={() => onJumpToAgeGroup(ag.id)}
                   >
-                    <i style={{ background: cat.accent }} />
-                    <span>{cat.shortLabel}</span>
+                    <i style={{ background: '#F5B841' }} />
+                    <span>{ag.label}</span>
                     <strong>{count}</strong>
                   </button>
                 );
@@ -329,7 +327,6 @@ export function StoryJourney({
             </div>
           </div>
 
-          {/* 3D Scroll-Opening Storybook + Flying Book Covers */}
           <div className="journey-hero__stage">
             <div className="hero-fan">
               {heroBooks.map((book, idx) => (
@@ -349,7 +346,7 @@ export function StoryJourney({
             <div className="hero-book" aria-hidden="true">
               <div className="hero-book__pages">
                 <div className="hero-book__page-left">
-                  <span>SELİM KİTAP</span>
+                  <span>OKUMA KUTUSU</span>
                   <strong>Her sayfa yeni bir keşif...</strong>
                 </div>
                 <div className="hero-book__page-right">
@@ -362,15 +359,14 @@ export function StoryJourney({
                 </div>
               </div>
               <div className="hero-book__cover-front">
-                <span>★ 2026</span>
-                <strong>Selim’in Okuma Atlası</strong>
+                <span>★ 5–12 YAŞ</span>
+                <strong>Okuma Atlası</strong>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4 SCROLL-DRIVEN STORY CHAPTERS */}
       {CHAPTER_CONFIG.map((ch) => {
         const meta = CATEGORY_LIST.find((c) => c.id === ch.category)!;
         const chapterBooks = books.filter(
@@ -423,7 +419,7 @@ export function StoryJourney({
                     aria-label={`${book.title} detayını aç`}
                   >
                     <img src={book.coverUrl} alt={book.title} loading="lazy" />
-                    <span className="chapter-card__pill">{book.pageCount} sf</span>
+                    <span className="chapter-card__pill">{book.ageRange}</span>
                   </button>
                 ))}
               </div>

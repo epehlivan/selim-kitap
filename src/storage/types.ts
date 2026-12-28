@@ -1,10 +1,5 @@
-import type { Book, ReadingLogEntry, ReadingLogSnapshot } from '../types';
+import type { Book, ReaderProfile, ReadingLogEntry, ReadingLogSnapshot } from '../types';
 
-/**
- * Swappable persistence interface for Selim Kitap.
- * Currently backed by LocalStorageReadingStore; a SupabaseReadingStore
- * can implement this exact interface later without changing UI code.
- */
 export interface ReadingLogStore {
   readonly driverName: string;
   loadAllEntries(): Promise<Record<string, ReadingLogEntry>>;
@@ -13,6 +8,8 @@ export interface ReadingLogStore {
   loadCustomBooks(): Promise<Book[]>;
   addCustomBook(book: Book): Promise<Book>;
   deleteCustomBook(bookId: string): Promise<void>;
+  loadProfile(): Promise<ReaderProfile>;
+  saveProfile(profile: ReaderProfile): Promise<ReaderProfile>;
   exportSnapshot(): Promise<ReadingLogSnapshot>;
   importSnapshot(snapshot: ReadingLogSnapshot): Promise<{ entriesCount: number; customBooksCount: number }>;
 }

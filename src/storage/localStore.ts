@@ -1,8 +1,9 @@
-import type { Book, ReadingLogEntry, ReadingLogSnapshot } from '../types';
+import type { Book, ReaderProfile, ReadingLogEntry, ReadingLogSnapshot, ReadingStatus } from '../types';
 import type { ReadingLogStore } from './types';
 
-const ENTRIES_KEY = 'selim-kitap:v1:entries';
-const CUSTOM_BOOKS_KEY = 'selim-kitap:v1:custom-books';
+const ENTRIES_KEY = 'okuma-kutusu:v2:entries';
+const CUSTOM_BOOKS_KEY = 'okuma-kutusu:v2:custom-books';
+const PROFILE_KEY = 'okuma-kutusu:v2:profile';
 
 function safeParse<T>(raw: string | null, fallback: T): T {
   if (!raw) return fallback;
@@ -13,17 +14,29 @@ function safeParse<T>(raw: string | null, fallback: T): T {
   }
 }
 
+export function normalizeStatus(status: string): ReadingStatus {
+  if (status === 'finished' || status === 'read') return 'read';
+  if (status === 'reading') return 'reading';
+  return 'want';
+}
+
 export class LocalStorageReadingStore implements ReadingLogStore {
   readonly driverName = 'localStorage';
 
   async loadAllEntries(): Promise<Record<string, ReadingLogEntry>> {
-    return safeParse<Record<string, ReadingLogEntry>>(localStorage.getItem(ENTRIES_KEY), {});
+    const raw = safeParse<Record<string, ReadingLogEntry>>(localStorage.getItem(ENTRIES_KEY), {});
+    const normalized: Record<string, ReadingLogEntry> = {};
+    for (const [k, v] of Object.entries(raw)) {
+      normalized[k] = { ...v, status: normalizeStatus(v.status) };
+    }
+    return normalized;
   }
 
   async upsertEntry(entry: ReadingLogEntry): Promise<ReadingLogEntry> {
     const entries = await this.loadAllEntries();
     const updated: ReadingLogEntry = {
       ...entry,
+      status: normalizeStatus(entry.status),
       updatedAt: new Date().toISOString(),
     };
     entries[entry.bookId] = updated;
@@ -56,14 +69,33 @@ export class LocalStorageReadingStore implements ReadingLogStore {
     await this.deleteEntry(bookId);
   }
 
+  async loadProfile(): Promise<ReaderProfile> {
+    return safeParse<ReaderProfile>(localStorage.getItem(PROFILE_KEY), {
+      readerName: '',
+      theme: 'hareketli',
+    });
+  }
+
+  async saveProfile(profile: ReaderProfile): Promise<ReaderProfile> {
+    const updated: ReaderProfile = {
+      readerName: profile.readerName.trim(),
+      theme: profile.theme === 'klasik' ? 'klasik' : 'hareketli',
+      updatedAt: new Date().toISOString(),
+    };
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(updated));
+    return updated;
+  }
+
   async exportSnapshot(): Promise<ReadingLogSnapshot> {
-    const [entries, customBooks] = await Promise.all([
+    const [entries, customBooks, profile] = await Promise.all([
       this.loadAllEntries(),
       this.loadCustomBooks(),
+      this.loadProfile(),
     ]);
     return {
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
+      profile,
       entries,
       customBooks,
     };
@@ -76,10 +108,10 @@ export class LocalStorageReadingStore implements ReadingLogStore {
       throw new Error('Geçersiz yedek dosyası formatı.');
     }
     const existingEntries = await this.loadAllEntries();
-    const mergedEntries: Record<string, ReadingLogEntry> = {
-      ...existingEntries,
-      ...snapshot.entries,
-    };
+    const mergedEntries: Record<string, ReadingLogEntry> = { ...existingEntries };
+    for (const [k, v] of Object.entries(snapshot.entries)) {
+      mergedEntries[k] = { ...v, status: normalizeStatus(v.status) };
+    }
     localStorage.setItem(ENTRIES_KEY, JSON.stringify(mergedEntries));
 
     const existingBooks = await this.loadCustomBooks();
@@ -89,6 +121,10 @@ export class LocalStorageReadingStore implements ReadingLogStore {
     for (const b of incomingBooks) byId.set(b.id, { ...b, isCustom: true });
     const mergedBooks = Array.from(byId.values());
     localStorage.setItem(CUSTOM_BOOKS_KEY, JSON.stringify(mergedBooks));
+
+    if (snapshot.profile?.readerName) {
+      await this.saveProfile(snapshot.profile);
+    }
 
     return {
       entriesCount: Object.keys(mergedEntries).length,

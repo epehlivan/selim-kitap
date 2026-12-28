@@ -2114,3 +2114,169 @@ textarea {
   }
 }
 
+
+
+/* ==========================================================================
+   V3 OKUMA KUTUSU — Cloud Sync, Auth Modal & Profile Controls
+   ========================================================================== */
+.btn-cloud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s, background 0.18s;
+}
+
+.btn-cloud-chip:hover {
+  border-color: var(--brand-primary);
+}
+
+.btn-cloud-chip.is-synced {
+  border-color: #059669;
+  color: #059669;
+  background: rgba(5, 150, 105, 0.08);
+}
+
+.theme-hareketli .btn-cloud-chip {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f5faf8;
+}
+
+.theme-hareketli .btn-cloud-chip.is-synced {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
+
+.sync-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.sync-pill-btn.is-cloud {
+  border-color: rgba(5, 150, 105, 0.55);
+  color: #059669;
+  background: rgba(5, 150, 105, 0.08);
+}
+
+.theme-hareketli .sync-pill-btn.is-cloud {
+  color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.modal-card--auth {
+  max-width: 520px;
+}
+
+.sync-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  margin: 0.85rem 0 1.15rem;
+  font-size: 0.84rem;
+}
+
+.sync-banner.is-local {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.sync-banner.is-cloud {
+  background: rgba(5, 150, 105, 0.12);
+  border: 1px solid rgba(5, 150, 105, 0.45);
+  color: #047857;
+}
+
+.theme-hareketli .sync-banner.is-cloud {
+  color: #a7f3d0;
+}
+
+.sync-banner strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.profile-form__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.profile-form__row input {
+  flex: 1;
+}
+
+.modal-divider {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.25rem 0;
+}
+
+.auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.auth-alert.is-error {
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  color: #ef4444;
+}
+
+.auth-alert.is-info {
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  color: #0284c7;
+}
+
+.theme-hareketli .auth-alert.is-info {
+  color: #7dd3fc;
+}
+
+.global-sync-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 95;
+  background: #059669;
+  color: #ffffff;
+  padding: 0.75rem 1.1rem;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 1180px) {
+  .site-header__actions .btn-cloud-chip {
+    display: none;
+  }
+}
+

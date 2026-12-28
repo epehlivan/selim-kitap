@@ -1,12 +1,13 @@
 import { LocalStorageReadingStore } from './localStore';
+import { SupabaseReadingStore } from './supabaseStore';
 import type { ReadingLogStore } from './types';
 
 export type { ReadingLogStore };
+export { LocalStorageReadingStore, SupabaseReadingStore };
 
-/**
- * Factory for the reading log store.
- * When Supabase is connected later, swap this to return new SupabaseReadingStore(client).
- */
-export function createReadingLogStore(): ReadingLogStore {
+export function createReadingLogStore(userId?: string | null): ReadingLogStore {
+  if (userId) {
+    return new SupabaseReadingStore(userId);
+  }
   return new LocalStorageReadingStore();
 }

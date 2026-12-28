@@ -1,4 +1,4 @@
-import { BookOpen, Dices, Menu, Sparkles, X } from 'lucide-react';
+import { BookOpen, Cloud, CloudOff, Dices, Menu, Sparkles, X } from 'lucide-react';
 import { useState } from 'react';
 import type { ThemeMode } from '../types';
 
@@ -6,6 +6,9 @@ interface HeaderProps {
   theme: ThemeMode;
   onThemeChange: (mode: ThemeMode) => void;
   loggedCount: number;
+  readerName: string;
+  isCloudSynced: boolean;
+  onOpenAuth: () => void;
   onOpenRandom: () => void;
   onOpenAddBook: () => void;
 }
@@ -14,6 +17,9 @@ export function Header({
   theme,
   onThemeChange,
   loggedCount,
+  readerName,
+  isCloudSynced,
+  onOpenAuth,
   onOpenRandom,
   onOpenAddBook,
 }: HeaderProps) {
@@ -27,7 +33,7 @@ export function Header({
             <BookOpen size={20} strokeWidth={2.4} />
           </span>
           <span className="brand__text">
-            <strong>Selim</strong> <span>Kitap</span>
+            <strong>Okuma</strong> <span>Kutusu</span>
           </span>
         </a>
 
@@ -41,7 +47,7 @@ export function Header({
             Öneriler
           </a>
           <a href="#gunluk" className="site-nav__link">
-            Okuma Günlüğüm
+            Okuma Günlüğü
             <span className="site-nav__pill">{loggedCount}</span>
           </a>
           <a href="#rozetler" className="site-nav__link">
@@ -50,9 +56,25 @@ export function Header({
         </nav>
 
         <div className="site-header__actions">
+          <button
+            type="button"
+            className={`btn-cloud-chip ${isCloudSynced ? 'is-synced' : ''}`}
+            onClick={onOpenAuth}
+            title="Okur profili ve bulut eşitleme"
+          >
+            {isCloudSynced ? <Cloud size={15} /> : <CloudOff size={15} />}
+            <span>
+              {readerName
+                ? readerName
+                : isCloudSynced
+                  ? 'Bulut Açık'
+                  : 'Giriş Yap / Bulut'}
+            </span>
+          </button>
+
           <button type="button" className="btn-surprise" onClick={onOpenRandom}>
             <Dices size={16} />
-            <span>Bu Akşam Ne Okuyalım?</span>
+            <span>Ne Okuyalım?</span>
           </button>
 
           <div className="theme-toggle" role="group" aria-label="Tema seçimi">
@@ -97,12 +119,23 @@ export function Header({
             Öneriler
           </a>
           <a href="#gunluk" onClick={() => setMenuOpen(false)}>
-            Okuma Günlüğüm ({loggedCount})
+            Okuma Günlüğü ({loggedCount})
           </a>
           <a href="#rozetler" onClick={() => setMenuOpen(false)}>
             Rozetler
           </a>
           <div className="mobile-drawer__actions">
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenAuth();
+              }}
+            >
+              {isCloudSynced ? <Cloud size={15} /> : <CloudOff size={15} />}
+              <span>{isCloudSynced ? 'Bulut Hesabı / Profil' : 'Giriş Yap / Bulut Kaydı'}</span>
+            </button>
             <button
               type="button"
               className="btn-surprise"

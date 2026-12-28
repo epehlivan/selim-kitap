@@ -1,32 +1,15 @@
-# React + TypeScript + Vite
+# Okuma Kutusu
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Çocuklar ve aileler için **5–12 yaş** Türkçe çocuk kitapları keşif rehberi ve bulut destekli okuma günlüğü.
 
-Currently, two official plugins are available:
+## Özellikler
+- **72 Seçkin Türkçe Çocuk Kitabı:** 5–6, 7–8, 9–10 ve 11–12 yaş gruplarına göre filtrelenebilir katalog.
+- **İki Bağımsız Tema:** Kaydırma odaklı animasyonlu **Hareketli Tema** (GSAP ScrollTrigger) ve sakin **Klasik Tema**.
+- **Okuma Günlüğü & Rozetler:** Okumak İstiyoruz / Okuyoruz / Okuduk takibi, 1–5 yıldız emojili puanlama, notlar, favori kahraman, yeni kelimeler, katalog dışı kitap ekleme ve 8 başarı rozeti.
+- **Hibrit Depolama & Bulut Eşitleme:** Giriş yapmadan yerel (`localStorage`) kullanım + **Supabase** e-posta/şifre girişi ile çoklu cihaz bulut eşitlemesi + JSON yedekleme.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Yerel Çalıştırma
+```bash
+npm install
+npm run dev
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

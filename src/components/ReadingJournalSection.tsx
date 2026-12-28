@@ -1,4 +1,14 @@
-import { Award, BookOpen, Download, Flame, NotebookPen, Plus, Upload } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  Cloud,
+  CloudOff,
+  Download,
+  Flame,
+  NotebookPen,
+  Plus,
+  Upload,
+} from 'lucide-react';
 import { useRef, useState } from 'react';
 import { RATING_EMOJIS } from '../data/badges';
 import type { BadgeInfo, Book, ReadingLogEntry, ReadingStats, ReadingStatus } from '../types';
@@ -9,6 +19,9 @@ interface ReadingJournalSectionProps {
   entries: Record<string, ReadingLogEntry>;
   stats: ReadingStats;
   badges: BadgeInfo[];
+  readerName: string;
+  isCloudSynced: boolean;
+  onOpenAuth: () => void;
   onSelectBook: (book: Book) => void;
   onOpenAddBook: () => void;
   onExportBackup: () => void;
@@ -18,7 +31,7 @@ interface ReadingJournalSectionProps {
 const STATUS_TABS: { id: 'all' | ReadingStatus; label: string }[] = [
   { id: 'all', label: 'Tümü' },
   { id: 'reading', label: 'Şu An Okuyoruz' },
-  { id: 'finished', label: 'Okuduk' },
+  { id: 'read', label: 'Okuduk' },
   { id: 'want', label: 'Okumak İstiyoruz' },
 ];
 
@@ -27,6 +40,9 @@ export function ReadingJournalSection({
   entries,
   stats,
   badges,
+  readerName,
+  isCloudSynced,
+  onOpenAuth,
   onSelectBook,
   onOpenAddBook,
   onExportBackup,
@@ -38,7 +54,7 @@ export function ReadingJournalSection({
 
   const bookMap = new Map(books.map((b) => [b.id, b]));
   const loggedItems = Object.values(entries)
-    .map((entry) => ({ entry, book: bookMap.get(entry.bookId) }))
+    .map((entry) => ({ entry, book: bookMap.get(entry.bookId) || entry.customBook }))
     .filter((item): item is { entry: ReadingLogEntry; book: Book } => Boolean(item.book))
     .filter((item) => tab === 'all' || item.entry.status === tab)
     .sort((a, b) => (b.entry.updatedAt || '').localeCompare(a.entry.updatedAt || ''));
@@ -57,19 +73,29 @@ export function ReadingJournalSection({
     }
   };
 
+  const journalHeading = readerName ? `${readerName} · Okuma Defteri` : 'Okuma Defteri';
+
   return (
     <section id="gunluk" className="journal-section">
       <div className="section-container">
         <div className="section-head">
           <div>
             <p className="section-eyebrow">AİLE OKUMA GÜNLÜĞÜ</p>
-            <h2 className="section-title">Selim’in Okuma Defteri</h2>
+            <h2 className="section-title">{journalHeading}</h2>
             <p className="section-lead">
-              Okuduğumuz kitapları, Selim’in puanlarını, en sevdiği kahramanları ve yeni öğrendiği
-              kelimeleri burada biriktiriyoruz.
+              Okuduğunuz kitapları, puanları, en sevilen kahramanları ve yeni öğrenilen kelimeleri
+              burada biriktirin.
             </p>
           </div>
           <div className="journal-backup-actions">
+            <button
+              type="button"
+              className={`sync-pill-btn ${isCloudSynced ? 'is-cloud' : 'is-local'}`}
+              onClick={onOpenAuth}
+            >
+              {isCloudSynced ? <Cloud size={15} /> : <CloudOff size={15} />}
+              <span>{isCloudSynced ? 'Bulutta kayıtlı' : 'Sadece bu cihazda (Yerel)'}</span>
+            </button>
             <button type="button" className="btn-primary-outline" onClick={onOpenAddBook}>
               <Plus size={16} />
               <span>Kitap Ekle</span>
@@ -98,7 +124,6 @@ export function ReadingJournalSection({
 
         {backupMsg && <div className="backup-toast">{backupMsg}</div>}
 
-        {/* Stats Strip */}
         <div className="stats-grid">
           <div className="stat-card">
             <span className="stat-card__icon">
@@ -140,7 +165,6 @@ export function ReadingJournalSection({
           </div>
         </div>
 
-        {/* Journal Entries */}
         <div className="journal-tabs">
           {STATUS_TABS.map((t) => (
             <button
@@ -226,7 +250,6 @@ export function ReadingJournalSection({
           </div>
         )}
 
-        {/* Badges */}
         <div id="rozetler" className="badges-block">
           <div className="badges-block__head">
             <p className="section-eyebrow">BAŞARI ROZETLERİ</p>

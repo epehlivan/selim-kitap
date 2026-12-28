@@ -11,7 +11,7 @@ interface RandomBookModalProps {
 }
 
 export function RandomBookModal({ books, entries, onSelectBook, onClose }: RandomBookModalProps) {
-  const unreadPool = books.filter((b) => entries[b.id]?.status !== 'finished');
+  const unreadPool = books.filter((b) => entries[b.id]?.status !== 'read');
   const pool = unreadPool.length > 0 ? unreadPool : books;
 
   const [picked, setPicked] = useState<Book>(() => pool[Math.floor(Math.random() * pool.length)]);
@@ -23,7 +23,13 @@ export function RandomBookModal({ books, entries, onSelectBook, onClose }: Rando
   };
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Bu Akşam Ne Okuyalım?" onClick={onClose}>
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Bu Akşam Ne Okuyalım?"
+      onClick={onClose}
+    >
       <div className="modal-card modal-card--random" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="modal-close" onClick={onClose} aria-label="Kapat">
           <X size={20} />
@@ -35,7 +41,7 @@ export function RandomBookModal({ books, entries, onSelectBook, onClose }: Rando
           <div className="random-pick__info">
             <h3>{picked.title}</h3>
             <p className="detail-author">
-              {picked.author} · {picked.pageCount} sayfa · Yaş {picked.ageRange}
+              {picked.author} · {picked.pageCount} sayfa · {picked.ageRange}
             </p>
             <p className="detail-summary">{picked.summary}</p>
             <div className="detail-why">

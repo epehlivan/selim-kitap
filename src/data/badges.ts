@@ -37,8 +37,8 @@ export function computeReadingStats(
   const finishedCats = new Set<string>();
 
   for (const entry of Object.values(entries)) {
-    const book = bookMap.get(entry.bookId);
-    if (entry.status === 'finished') {
+    const book = bookMap.get(entry.bookId) || entry.customBook;
+    if (entry.status === 'read') {
       finishedCount += 1;
       totalPages += entry.pagesRead && entry.pagesRead > 0 ? entry.pagesRead : book?.pageCount || 0;
       if (book) finishedCats.add(book.category);

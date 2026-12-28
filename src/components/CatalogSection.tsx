@@ -1,7 +1,7 @@
 import { BookMarked, Check, Plus, Search, SlidersHorizontal } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { CATEGORY_LIST, CATEGORY_MAP } from '../data/books';
-import type { Book, BookCategory, ReadingLogEntry, ReadingStatus } from '../types';
+import { AGE_GROUPS, CATEGORY_LIST, CATEGORY_MAP } from '../data/books';
+import type { AgeGroup, Book, BookCategory, ReadingLogEntry, ReadingStatus } from '../types';
 import { BookCover } from './BookCover';
 
 interface CatalogSectionProps {
@@ -9,6 +9,8 @@ interface CatalogSectionProps {
   entries: Record<string, ReadingLogEntry>;
   activeCategory: BookCategory | 'all';
   onCategoryChange: (cat: BookCategory | 'all') => void;
+  activeAgeGroup: AgeGroup | 'all';
+  onAgeGroupChange: (age: AgeGroup | 'all') => void;
   onSelectBook: (book: Book) => void;
   onQuickStatus: (book: Book, status: ReadingStatus) => void;
   onOpenAddBook: () => void;
@@ -19,6 +21,8 @@ export function CatalogSection({
   entries,
   activeCategory,
   onCategoryChange,
+  activeAgeGroup,
+  onAgeGroupChange,
   onSelectBook,
   onQuickStatus,
   onOpenAddBook,
@@ -27,9 +31,18 @@ export function CatalogSection({
   const [statusFilter, setStatusFilter] = useState<'all' | ReadingStatus | 'unread'>('all');
   const [sortBy, setSortBy] = useState<'recommended' | 'pages-asc' | 'title'>('recommended');
 
+  const ageCounts = useMemo(() => {
+    const counts: Record<AgeGroup, number> = { '5-6': 0, '7-8': 0, '9-10': 0, '11-12': 0 };
+    for (const b of books) {
+      if (b.ageGroup in counts) counts[b.ageGroup] += 1;
+    }
+    return counts;
+  }, [books]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLocaleLowerCase('tr-TR');
     const list = books.filter((b) => {
+      if (activeAgeGroup !== 'all' && b.ageGroup !== activeAgeGroup) return false;
       if (activeCategory !== 'all' && b.category !== activeCategory) return false;
       const entry = entries[b.id];
       if (statusFilter === 'unread' && entry) return false;
@@ -37,7 +50,7 @@ export function CatalogSection({
         return false;
       }
       if (!q) return true;
-      const haystack = [b.title, b.author, b.publisher, b.summary, ...b.tags]
+      const haystack = [b.title, b.author, b.publisher, b.summary, b.ageRange, ...b.tags]
         .join(' ')
         .toLocaleLowerCase('tr-TR');
       return haystack.includes(q);
@@ -50,18 +63,18 @@ export function CatalogSection({
       return [...list].sort((a, b) => a.title.localeCompare(b.title, 'tr-TR'));
     }
     return list;
-  }, [books, entries, activeCategory, query, statusFilter, sortBy]);
+  }, [books, entries, activeAgeGroup, activeCategory, query, statusFilter, sortBy]);
 
   return (
     <section id="oneriler" className="catalog-section">
       <div className="section-container">
         <div className="section-head">
           <div>
-            <p className="section-eyebrow">ÖNERİLER · 7–10 YAŞ KÜTÜPHANESİ</p>
-            <h2 className="section-title">Selim için seçilmiş kitaplar</h2>
+            <p className="section-eyebrow">ÖNERİLER · 5–12 YAŞ TÜRKÇE ÇOCUK KÜTÜPHANESİ</p>
+            <h2 className="section-title">Yaş grubuna göre seçilmiş kitaplar</h2>
             <p className="section-lead">
-              Türkçe çocuk edebiyatının sevilen yazarları ve dünya klasiklerinden {books.length} kitaplık
-              özenli seçki. Bir kitaba tıklayıp günlüğe not düşebilirsin.
+              Türkçe çocuk edebiyatının sevilen yazarları ve dünya klasiklerinden {books.length}{' '}
+              kitaplık özenli seçki. Bir kitaba tıklayıp okuma günlüğüne not düşebilirsin.
             </p>
           </div>
           <div className="section-head__right">
@@ -82,9 +95,32 @@ export function CatalogSection({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Kitap, yazar veya konu ara... (ör. Roald Dahl, uzay, robot, Kral Şakir)"
+              placeholder="Kitap, yazar veya konu ara... (ör. Roald Dahl, Behiç Ak, uzay, Kral Şakir, Harry Potter)"
               aria-label="Kitap ara"
             />
+          </div>
+
+          <div className="filter-row">
+            <span className="filter-row__label">YAŞ</span>
+            <div className="pill-group">
+              <button
+                type="button"
+                className={`filter-pill ${activeAgeGroup === 'all' ? 'is-active' : ''}`}
+                onClick={() => onAgeGroupChange('all')}
+              >
+                Tümü ({books.length})
+              </button>
+              {AGE_GROUPS.map((ag) => (
+                <button
+                  key={ag.id}
+                  type="button"
+                  className={`filter-pill ${activeAgeGroup === ag.id ? 'is-active' : ''}`}
+                  onClick={() => onAgeGroupChange(ag.id)}
+                >
+                  {ag.label} ({ageCounts[ag.id]})
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="filter-row">
@@ -95,7 +131,7 @@ export function CatalogSection({
                 className={`filter-pill ${activeCategory === 'all' ? 'is-active' : ''}`}
                 onClick={() => onCategoryChange('all')}
               >
-                Tümü ({books.length})
+                Tümü
               </button>
               {CATEGORY_LIST.map((cat) => (
                 <button
@@ -120,7 +156,7 @@ export function CatalogSection({
                     ['all', 'Hepsi'],
                     ['want', 'Okumak İstiyoruz'],
                     ['reading', 'Okuyoruz'],
-                    ['finished', 'Okuduk'],
+                    ['read', 'Okuduk'],
                     ['unread', 'Henüz Başlamadık'],
                   ] as const
                 ).map(([val, lbl]) => (
@@ -160,6 +196,7 @@ export function CatalogSection({
               className="btn-secondary"
               onClick={() => {
                 setQuery('');
+                onAgeGroupChange('all');
                 onCategoryChange('all');
                 setStatusFilter('all');
               }}
@@ -204,7 +241,7 @@ export function CatalogSection({
 
                     <div className="book-card__meta">
                       <span>{book.publisher}</span>
-                      <span>YAŞ {book.ageRange}</span>
+                      <span>{book.ageRange}</span>
                       <span>{book.pageCount} sayfa</span>
                     </div>
 
@@ -231,8 +268,8 @@ export function CatalogSection({
                       </button>
                       <button
                         type="button"
-                        className={`card-action-btn ${entry?.status === 'finished' ? 'is-selected is-done' : ''}`}
-                        onClick={() => onQuickStatus(book, 'finished')}
+                        className={`card-action-btn ${entry?.status === 'read' ? 'is-selected is-done' : ''}`}
+                        onClick={() => onQuickStatus(book, 'read')}
                       >
                         <Check size={14} />
                         <span>Okuduk</span>

@@ -1,6 +1,8 @@
 export type BookCategory = 'macera' | 'bilim' | 'mizah' | 'doga' | 'klasik';
 
-export type ReadingStatus = 'want' | 'reading' | 'finished';
+export type AgeGroup = '5-6' | '7-8' | '9-10' | '11-12';
+
+export type ReadingStatus = 'want' | 'reading' | 'read';
 
 export type ThemeMode = 'hareketli' | 'klasik';
 
@@ -9,6 +11,7 @@ export interface Book {
   title: string;
   author: string;
   publisher: string;
+  ageGroup: AgeGroup;
   ageRange: string;
   pageCount: number;
   category: BookCategory;
@@ -30,12 +33,20 @@ export interface ReadingLogEntry {
   thoughts?: string;
   favoriteCharacter?: string;
   newWords?: string;
+  customBook?: Book;
   updatedAt: string;
 }
 
+export interface ReaderProfile {
+  readerName: string;
+  theme: ThemeMode;
+  updatedAt?: string;
+}
+
 export interface ReadingLogSnapshot {
-  version: 1;
+  version: 2;
   exportedAt: string;
+  profile?: ReaderProfile;
   entries: Record<string, ReadingLogEntry>;
   customBooks: Book[];
 }

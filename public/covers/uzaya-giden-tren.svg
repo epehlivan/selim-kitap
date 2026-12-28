@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#08172E"/>
+      <stop offset="100%" stop-color="#143764"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="520" rx="16" fill="url(#g)"/>
+  <circle cx="70" cy="210" r="2.2" fill="#FFF"/><circle cx="292" cy="200" r="2" fill="#FDE68A"/><path d="M40 326 Q180 278 320 226" fill="none" stroke="#F5B841" stroke-width="4" stroke-dasharray="10 8"/><g transform="translate(182 268) rotate(-18)"><rect x="-56" y="-22" width="112" height="40" rx="10" fill="#F26430"/><rect x="-42" y="-12" width="22" height="16" rx="4" fill="#BAE6FD"/><rect x="-12" y="-12" width="22" height="16" rx="4" fill="#BAE6FD"/><rect x="18" y="-12" width="22" height="16" rx="4" fill="#BAE6FD"/><circle cx="-34" cy="22" r="8" fill="#F5B841"/><circle cx="34" cy="22" r="8" fill="#F5B841"/></g>
+  <rect x="28" y="34" width="154" height="28" rx="14" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.55"/>
+  <text x="105" y="53" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1">TİMAŞ ÇOCUK</text>
+  <text x="180" y="114" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="30" font-weight="800">UZAYA GİDEN</text>
+  <text x="180" y="150" text-anchor="middle" fill="#38BDF8" font-family="sans-serif" font-size="28" font-weight="800">TREN</text>
+  <rect x="40" y="426" width="280" height="58" rx="12" fill="#07131A" fill-opacity="0.72" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="180" y="451" text-anchor="middle" fill="#F1F5F9" font-family="sans-serif" font-size="15" font-weight="700">Mert Arık</text>
+  <text x="180" y="471" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="12">7–8 Yaş · Okuma Kutusu</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#122620"/>
+      <stop offset="100%" stop-color="#1E4639"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="520" rx="16" fill="url(#g)"/>
+  <path d="M126 322 L234 322 L222 252 L198 278 L180 232 L162 278 L138 252 Z" fill="#F5B841" stroke="#FDE68A" stroke-width="3"/><circle cx="180" cy="224" r="7" fill="#FDE68A"/><circle cx="136" cy="244" r="6" fill="#FDE68A"/><circle cx="224" cy="244" r="6" fill="#FDE68A"/><rect x="122" y="328" width="116" height="14" rx="6" fill="#D97706"/>
+  <rect x="28" y="34" width="154" height="28" rx="14" fill="#F5B841" fill-opacity="0.22" stroke="#F5B841" stroke-opacity="0.55"/>
+  <text x="105" y="53" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1">GÜNIŞIĞI KİTAPLIĞI</text>
+  <text x="180" y="114" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="30" font-weight="800">KRALİÇEYİ</text>
+  <text x="180" y="150" text-anchor="middle" fill="#F5B841" font-family="sans-serif" font-size="28" font-weight="800">KURTARMAK</text>
+  <rect x="40" y="426" width="280" height="58" rx="12" fill="#07131A" fill-opacity="0.72" stroke="#F5B841" stroke-opacity="0.35"/>
+  <text x="180" y="451" text-anchor="middle" fill="#F1F5F9" font-family="sans-serif" font-size="15" font-weight="700">Vladimir Tumanov</text>
+  <text x="180" y="471" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="12">11–12 Yaş · Okuma Kutusu</text>
+</svg>

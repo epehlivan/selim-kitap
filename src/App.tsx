@@ -1,5 +1,7 @@
+import type { User } from '@supabase/supabase-js';
 import { useEffect, useMemo, useState } from 'react';
 import { AddBookModal } from './components/AddBookModal';
+import { AuthProfileModal } from './components/AuthProfileModal';
 import { BookDetailModal } from './components/BookDetailModal';
 import { CatalogSection } from './components/CatalogSection';
 import { Header } from './components/Header';
@@ -8,8 +10,10 @@ import { ReadingJournalSection } from './components/ReadingJournalSection';
 import { StoryJourney } from './components/StoryJourney';
 import { computeBadges, computeReadingStats } from './data/badges';
 import { BOOKS } from './data/books';
-import { createReadingLogStore } from './storage';
+import { supabase } from './lib/supabase';
+import { createReadingLogStore, SupabaseReadingStore } from './storage';
 import type {
+  AgeGroup,
   Book,
   BookCategory,
   ReadingLogEntry,
@@ -18,10 +22,11 @@ import type {
   ThemeMode,
 } from './types';
 
-const THEME_STORAGE_KEY = 'selim-kitap:theme';
-const store = createReadingLogStore();
+const THEME_STORAGE_KEY = 'okuma-kutusu:theme';
 
 export default function App() {
+  const [user, setUser] = useState<User | null>(null);
+  const [readerName, setReaderName] = useState<string>('');
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     return saved === 'hareketli' || saved === 'klasik' ? saved : 'hareketli';
@@ -29,25 +34,80 @@ export default function App() {
   const [entries, setEntries] = useState<Record<string, ReadingLogEntry>>({});
   const [customBooks, setCustomBooks] = useState<Book[]>([]);
   const [activeCategory, setActiveCategory] = useState<BookCategory | 'all'>('all');
+  const [activeAgeGroup, setActiveAgeGroup] = useState<AgeGroup | 'all'>('all');
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [showAddBook, setShowAddBook] = useState(false);
   const [showRandom, setShowRandom] = useState(false);
+  const [showAuth, setShowAuth] = useState(false);
+  const [syncNotice, setSyncNotice] = useState<string | null>(null);
+
+  const store = useMemo(() => createReadingLogStore(user?.id), [user?.id]);
+
+  // Listen to Supabase Auth session
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
+    });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   }, [theme]);
 
+  // Load entries, custom books, and profile whenever storage driver switches (guest <-> signed-in)
   useEffect(() => {
-    Promise.all([store.loadAllEntries(), store.loadCustomBooks()]).then(([e, c]) => {
-      setEntries(e);
-      setCustomBooks(c);
-    });
-  }, []);
+    let cancelled = false;
+    async function hydrate() {
+      try {
+        if (store instanceof SupabaseReadingStore) {
+          const { mergedEntries } = await store.mergeLocalIntoCloud();
+          if (!cancelled && mergedEntries > 0) {
+            setSyncNotice(`Bu cihazdaki ${mergedEntries} kayıt bulut hesabınızla eşitlendi.`);
+            setTimeout(() => setSyncNotice(null), 5000);
+          }
+        }
+        const [e, c, p] = await Promise.all([
+          store.loadAllEntries(),
+          store.loadCustomBooks(),
+          store.loadProfile(),
+        ]);
+        if (cancelled) return;
+        setEntries(e);
+        setCustomBooks(c);
+        setReaderName(p.readerName || '');
+        if (p.theme === 'hareketli' || p.theme === 'klasik') {
+          setTheme(p.theme);
+        }
+      } catch (err) {
+        console.error('Veri yüklenirken hata:', err);
+      }
+    }
+    hydrate();
+    return () => {
+      cancelled = true;
+    };
+  }, [store]);
 
   const allBooks = useMemo(() => [...customBooks, ...BOOKS], [customBooks]);
   const stats = useMemo(() => computeReadingStats(allBooks, entries), [allBooks, entries]);
   const badges = useMemo(() => computeBadges(stats), [stats]);
+
+  const handleThemeChange = (nextTheme: ThemeMode) => {
+    setTheme(nextTheme);
+    store.saveProfile({ readerName, theme: nextTheme }).catch(() => {});
+  };
+
+  const handleSaveReaderName = async (nextName: string) => {
+    setReaderName(nextName);
+    await store.saveProfile({ readerName: nextName, theme });
+  };
 
   const handleSaveEntry = async (entry: ReadingLogEntry) => {
     const saved = await store.upsertEntry(entry);
@@ -71,9 +131,9 @@ export default function App() {
       bookId: book.id,
       status,
       startDate: existing?.startDate || (status !== 'want' ? today : undefined),
-      finishDate: status === 'finished' ? existing?.finishDate || today : existing?.finishDate,
-      pagesRead:
-        status === 'finished' ? existing?.pagesRead || book.pageCount : existing?.pagesRead,
+      finishDate: status === 'read' ? existing?.finishDate || today : existing?.finishDate,
+      pagesRead: status === 'read' ? existing?.pagesRead || book.pageCount : existing?.pagesRead,
+      customBook: book.isCustom ? book : existing?.customBook,
       updatedAt: new Date().toISOString(),
     };
     await handleSaveEntry(nextEntry);
@@ -110,13 +170,19 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleJumpToAgeGroup = (age: AgeGroup) => {
+    setActiveAgeGroup(age);
+    const el = document.getElementById('oneriler');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const handleExportBackup = async () => {
     const snapshot = await store.exportSnapshot();
     const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `selim-kitap-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `okuma-kutusu-yedek-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -125,28 +191,44 @@ export default function App() {
     const text = await file.text();
     const parsed = JSON.parse(text) as ReadingLogSnapshot;
     await store.importSnapshot(parsed);
-    const [e, c] = await Promise.all([store.loadAllEntries(), store.loadCustomBooks()]);
+    const [e, c, p] = await Promise.all([
+      store.loadAllEntries(),
+      store.loadCustomBooks(),
+      store.loadProfile(),
+    ]);
     setEntries(e);
     setCustomBooks(c);
+    if (p.readerName) setReaderName(p.readerName);
   };
 
   return (
     <div id="top" className={`app-shell theme-${theme}`}>
       <Header
         theme={theme}
-        onThemeChange={setTheme}
+        onThemeChange={handleThemeChange}
         loggedCount={Object.keys(entries).length}
+        readerName={readerName}
+        isCloudSynced={Boolean(user)}
+        onOpenAuth={() => setShowAuth(true)}
         onOpenRandom={() => setShowRandom(true)}
         onOpenAddBook={() => setShowAddBook(true)}
       />
+
+      {syncNotice && (
+        <div className="global-sync-toast" role="status">
+          {syncNotice}
+        </div>
+      )}
 
       <main>
         {theme === 'hareketli' && (
           <StoryJourney
             books={allBooks}
             entries={entries}
+            readerName={readerName}
             onSelectBook={setSelectedBook}
             onJumpToCategory={handleJumpToCategory}
+            onJumpToAgeGroup={handleJumpToAgeGroup}
             onOpenRandom={() => setShowRandom(true)}
           />
         )}
@@ -156,6 +238,8 @@ export default function App() {
           entries={entries}
           activeCategory={activeCategory}
           onCategoryChange={setActiveCategory}
+          activeAgeGroup={activeAgeGroup}
+          onAgeGroupChange={setActiveAgeGroup}
           onSelectBook={setSelectedBook}
           onQuickStatus={handleQuickStatus}
           onOpenAddBook={() => setShowAddBook(true)}
@@ -166,6 +250,9 @@ export default function App() {
           entries={entries}
           stats={stats}
           badges={badges}
+          readerName={readerName}
+          isCloudSynced={Boolean(user)}
+          onOpenAuth={() => setShowAuth(true)}
           onSelectBook={setSelectedBook}
           onOpenAddBook={() => setShowAddBook(true)}
           onExportBackup={handleExportBackup}
@@ -176,11 +263,11 @@ export default function App() {
       <footer className="site-footer">
         <div className="section-container site-footer__inner">
           <div>
-            <strong>Selim Kitap</strong> · Ertuğrul &amp; Selim Aile Okuma Kütüphanesi
+            <strong>Okuma Kutusu</strong> · Çocuklar ve Aileler İçin Görsel Okuma Günlüğü
           </div>
           <div className="site-footer__note">
-            Notlar bu cihazda güvenle saklanır ({store.driverName}). İstediğiniz zaman JSON yedeği
-            indirip başka cihaza aktarabilirsiniz.
+            Depolama: <strong>{user ? 'Supabase Bulut' : 'Bu Cihaz (Yerel)'}</strong> ·
+            İstediğiniz zaman JSON yedeği indirip aktarabilirsiniz.
           </div>
         </div>
       </footer>
@@ -189,6 +276,7 @@ export default function App() {
         <BookDetailModal
           book={selectedBook}
           entry={entries[selectedBook.id]}
+          readerName={readerName}
           onSave={handleSaveEntry}
           onDeleteEntry={handleDeleteEntry}
           onDeleteCustomBook={handleDeleteCustomBook}
@@ -206,6 +294,15 @@ export default function App() {
           entries={entries}
           onSelectBook={setSelectedBook}
           onClose={() => setShowRandom(false)}
+        />
+      )}
+
+      {showAuth && (
+        <AuthProfileModal
+          user={user}
+          readerName={readerName}
+          onSaveReaderName={handleSaveReaderName}
+          onClose={() => setShowAuth(false)}
         />
       )}
     </div>

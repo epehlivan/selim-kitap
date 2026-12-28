@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { useState } from 'react';
-import { CATEGORY_LIST } from '../data/books';
-import type { Book, BookCategory, ReadingStatus } from '../types';
+import { AGE_GROUPS, CATEGORY_LIST } from '../data/books';
+import type { AgeGroup, Book, BookCategory, ReadingStatus } from '../types';
 
 interface AddBookModalProps {
   onAdd: (book: Book, initialStatus: ReadingStatus) => void;
@@ -13,6 +13,7 @@ export function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
   const [author, setAuthor] = useState('');
   const [publisher, setPublisher] = useState('');
   const [pageCount, setPageCount] = useState('120');
+  const [ageGroup, setAgeGroup] = useState<AgeGroup>('7-8');
   const [category, setCategory] = useState<BookCategory>('macera');
   const [status, setStatus] = useState<ReadingStatus>('reading');
   const [summary, setSummary] = useState('');
@@ -21,18 +22,20 @@ export function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
     e.preventDefault();
     if (!title.trim()) return;
     const catMeta = CATEGORY_LIST.find((c) => c.id === category);
+    const ageMeta = AGE_GROUPS.find((a) => a.id === ageGroup);
     const id = 'custom-' + Date.now().toString(36);
     const book: Book = {
       id,
       title: title.trim(),
       author: author.trim() || 'Belirtilmedi',
       publisher: publisher.trim() || 'Kendi Kitaplığımız',
-      ageRange: '7+',
+      ageGroup,
+      ageRange: ageMeta?.label || '7–8 Yaş',
       pageCount: Math.max(10, Number(pageCount) || 100),
       category,
       tags: ['Kendi Kitabımız'],
       summary: summary.trim() || 'Aile kitaplığımızdan okuma günlüğüne eklendi.',
-      whyRecommended: 'Selim ile birlikte seçtiğimiz özel kitap.',
+      whyRecommended: 'Birlikte seçtiğimiz özel kitap.',
       coverUrl: '',
       accentColor: catMeta?.accent || '#F26430',
       isCustom: true,
@@ -42,7 +45,13 @@ export function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
   };
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Katalog Dışı Kitap Ekle" onClick={onClose}>
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Katalog Dışı Kitap Ekle"
+      onClick={onClose}
+    >
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="modal-close" onClick={onClose} aria-label="Kapat">
           <X size={20} />
@@ -50,7 +59,8 @@ export function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
 
         <h2>Katalog Dışı Kitap Ekle</h2>
         <p className="modal-sub">
-          Evdeki kitaplıktan veya kütüphaneden aldığınız herhangi bir kitabı Selim’in günlüğüne ekleyin.
+          Evdeki kitaplıktan veya kütüphaneden aldığınız herhangi bir kitabı okuma günlüğünüze
+          ekleyin.
         </p>
 
         <form className="detail-form" onSubmit={handleSubmit}>
@@ -89,7 +99,7 @@ export function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
             </div>
           </div>
 
-          <div className="form-row-2">
+          <div className="form-row-3">
             <div className="form-field">
               <label htmlFor="custom-pages">Sayfa Sayısı</label>
               <input
@@ -100,6 +110,20 @@ export function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
                 value={pageCount}
                 onChange={(e) => setPageCount(e.target.value)}
               />
+            </div>
+            <div className="form-field">
+              <label htmlFor="custom-age">Yaş Grubu</label>
+              <select
+                id="custom-age"
+                value={ageGroup}
+                onChange={(e) => setAgeGroup(e.target.value as AgeGroup)}
+              >
+                {AGE_GROUPS.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.label}
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="form-field">
               <label htmlFor="custom-cat">Kategori</label>
@@ -124,7 +148,7 @@ export function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
                 [
                   ['want', 'Okumak İstiyoruz'],
                   ['reading', 'Okuyoruz'],
-                  ['finished', 'Okuduk'],
+                  ['read', 'Okuduk'],
                 ] as const
               ).map(([val, lbl]) => (
                 <button

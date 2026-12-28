@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#0D1B2A"/>
+      <stop offset="100%" stop-color="#1B3A4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="520" rx="16" fill="url(#g)"/>
+  <circle cx="195" cy="268" r="56" fill="#F5B841"/><circle cx="216" cy="256" r="46" fill="#152E3E"/><circle cx="110" cy="230" r="3" fill="#FDE68A"/><circle cx="136" cy="310" r="2.5" fill="#FFF"/><circle cx="272" cy="296" r="3" fill="#FDE68A"/>
+  <rect x="28" y="34" width="154" height="28" rx="14" fill="#F5B841" fill-opacity="0.22" stroke="#F5B841" stroke-opacity="0.55"/>
+  <text x="105" y="53" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1">TUDEM YAYINLARI</text>
+  <text x="180" y="114" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="30" font-weight="800">GECEYİ SEVMEYEN</text>
+  <text x="180" y="150" text-anchor="middle" fill="#F5B841" font-family="sans-serif" font-size="28" font-weight="800">ÇOCUK</text>
+  <rect x="40" y="426" width="280" height="58" rx="12" fill="#07131A" fill-opacity="0.72" stroke="#F5B841" stroke-opacity="0.35"/>
+  <text x="180" y="451" text-anchor="middle" fill="#F1F5F9" font-family="sans-serif" font-size="15" font-weight="700">Aytül Akal</text>
+  <text x="180" y="471" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="12">7–8 Yaş · Okuma Kutusu</text>
+</svg>

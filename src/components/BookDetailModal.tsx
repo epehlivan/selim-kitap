@@ -8,6 +8,7 @@ import { BookCover } from './BookCover';
 interface BookDetailModalProps {
   book: Book;
   entry?: ReadingLogEntry;
+  readerName?: string;
   onSave: (entry: ReadingLogEntry) => void;
   onDeleteEntry: (bookId: string) => void;
   onDeleteCustomBook?: (bookId: string) => void;
@@ -17,6 +18,7 @@ interface BookDetailModalProps {
 export function BookDetailModal({
   book,
   entry,
+  readerName,
   onSave,
   onDeleteEntry,
   onDeleteCustomBook,
@@ -39,7 +41,7 @@ export function BookDetailModal({
     setStatus(next);
     const today = new Date().toISOString().slice(0, 10);
     if (next === 'reading' && !startDate) setStartDate(today);
-    if (next === 'finished') {
+    if (next === 'read') {
       if (!finishDate) setFinishDate(today);
       if (!pagesRead || Number(pagesRead) === 0) setPagesRead(String(book.pageCount));
     }
@@ -57,13 +59,20 @@ export function BookDetailModal({
       thoughts: thoughts.trim() || undefined,
       favoriteCharacter: favoriteCharacter.trim() || undefined,
       newWords: newWords.trim() || undefined,
+      customBook: book.isCustom ? book : undefined,
       updatedAt: new Date().toISOString(),
     });
     onClose();
   };
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={book.title} onClick={onClose}>
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={book.title}
+      onClick={onClose}
+    >
       <div className="modal-card modal-card--wide" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="modal-close" onClick={onClose} aria-label="Kapat">
           <X size={20} />
@@ -80,7 +89,7 @@ export function BookDetailModal({
               <p className="detail-author">{book.author}</p>
               <div className="detail-meta-pills">
                 <span>{book.publisher}</span>
-                <span>Yaş: {book.ageRange}</span>
+                <span>{book.ageRange}</span>
                 <span>{book.pageCount} sayfa</span>
               </div>
               <p className="detail-summary">{book.summary}</p>
@@ -101,7 +110,7 @@ export function BookDetailModal({
                   [
                     ['want', 'Okumak İstiyoruz'],
                     ['reading', 'Okuyoruz'],
-                    ['finished', 'Okuduk'],
+                    ['read', 'Okuduk'],
                   ] as const
                 ).map(([val, lbl]) => (
                   <button
@@ -149,7 +158,7 @@ export function BookDetailModal({
             </div>
 
             <div className="form-field">
-              <label>Selim’in Puanı (1–5 Yıldız)</label>
+              <label>{readerName ? `${readerName} Puanı` : 'Okur Puanı'} (1–5 Yıldız)</label>
               <div className="emoji-rating">
                 {RATING_EMOJIS.map((r) => (
                   <button
